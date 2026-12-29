@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moon Gong</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Moon Gong">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  html { height: 100%; background: #070a1a; }
+  body {
+    min-height: 100vh; min-height: 100dvh; position: relative; overflow-x: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: calc(env(safe-area-inset-top) + 7vh) 28px calc(env(safe-area-inset-bottom) + 26px);
+    background: radial-gradient(120% 70% at 50% 24%, #18234a 0%, #0c1230 48%, #070a1a 100%);
+    color: #e9dfc4; font-family: -apple-system, system-ui, sans-serif; text-align: center;
+    -webkit-user-select: none; user-select: none; touch-action: manipulation;
+  }
+  #stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  main, footer, .sky { position: relative; }
+  .moon { display: block; width: min(46vw, 25vh); margin: 0 auto; filter: drop-shadow(0 0 34px rgba(230,189,98,.28)); }
+  h1 { margin-top: 2.6vh; font: 400 27px/1.2 ui-serif, "New York", Georgia, serif; color: #edd08a; }
+  main { display: flex; flex-direction: column; align-items: center; }
+  #play {
+    width: 124px; height: 124px; border-radius: 50%; border: 1.5px solid #e6bd62; color: #f3d48c;
+    background: #1a1d33; display: grid; place-items: center; cursor: pointer;
+  }
+  #play:active { background: #3a3340; }
+  button:focus-visible { outline: 2px solid #fbe7b0; outline-offset: 5px; }
+  #play svg { width: 50px; height: 50px; fill: currentColor; }
+  .pause, .playing .go { display: none; } .playing .pause { display: block; }
+  .waiting #play { animation: breathe 1.8s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .45; } }
+  #time { margin-top: 26px; font-size: 34px; font-weight: 300; font-variant-numeric: tabular-nums; }
+  #sub { min-height: 44px; }
+  #again { min-height: 44px; padding: 0 18px; border: 0; background: none; color: #aeb6d6; font: inherit; font-size: 15px; }
+  #msg { padding-top: 10px; font-size: 15px; color: #aeb6d6; }
+  footer { max-width: 310px; font-size: 13px; line-height: 1.5; color: #a3abca; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .waiting #play { animation: none; opacity: .6; } }
+</style>
+</head>
+<body>
+<svg id="stars" aria-hidden="true"></svg>
+<div class="sky">
+  <svg class="moon" viewBox="92 88 322 330" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fbe7b0"/><stop offset=".55" stop-color="#e6bd62"/><stop offset="1" stop-color="#b98532"/></linearGradient></defs>
+    <path d="M304 104A156 156 0 1 0 405 331 130 130 0 1 1 304 104Z" fill="url(#g)"/>
+  </svg>
+  <h1>Moon Gong</h1>
+</div>
+<main>
+  <button id="play" aria-label="Play">
+    <svg class="go" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7.5v33a1.6 1.6 0 0 0 2.4 1.4l27-16.5a1.6 1.6 0 0 0 0-2.8l-27-16.5A1.6 1.6 0 0 0 15 7.5Z"/></svg>
+    <svg class="pause" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="7" width="9" height="34" rx="2"/><rect x="28" y="7" width="9" height="34" rx="2"/></svg>
+  </button>
+  <div id="time" role="timer" aria-label="Time remaining">6:00:00</div>
+  <div id="sub"><button id="again" hidden>Start over</button><p id="msg" role="status"></p></div>
+</main>
+<footer>Use stereo headphones at low volume. Not while driving. Ask a doctor first if you've had seizures.</footer>
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
